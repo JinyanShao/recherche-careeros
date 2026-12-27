@@ -93,3 +93,6 @@ out/
 
 # Supply-chain build artifact from npm's built-in SBOM command
 sbom.cdx.json
+
+# Generated Playwright verification screenshots
+stage-*.png
