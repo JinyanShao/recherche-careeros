@@ -32,7 +32,10 @@ const app = await electron.launch({
 try {
   const page = await app.firstWindow();
   page.setDefaultTimeout(15_000);
-  await page.waitForFunction(() => Boolean(document.querySelector('#profile-name')?.textContent?.trim()));
+  await page.waitForFunction(() => {
+    const name = document.querySelector('#profile-name')?.textContent?.trim();
+    return Boolean(name && name !== '—');
+  });
   await page.locator('.nav-item[data-section="profile"]').click();
   await page.waitForSelector('#verification-list .verification-row');
   await page.screenshot({
