@@ -20,7 +20,8 @@ Recherche prepares and organizes application material, but it does not automatic
 
 - macOS on Apple Silicon
 - Node.js and npm
-- A compatible private/local companion `career-ops` workspace for real use, or the included synthetic demo workspace for evaluation
+- **Interface language**: the desktop UI and runtime error messages are currently in Simplified Chinese.
+- **Companion workspace**: a local Git checkout of the upstream [`santifer/career-ops`](https://github.com/santifer/career-ops) repository for full automation (portal scanning and reply matching), or the included synthetic demo fixture for read-only inspection.
 - An API key for AI-assisted evaluation and material generation
 
 Recherche does not assume an author-specific `career-ops` path. Choose the workspace in the application, pass `--career-ops-root /path/to/career-ops`, or set `RECHERCHE_CAREER_OPS_SOURCE=/path/to/career-ops`. The older `CAREER_OPS_ROOT` variable is still accepted for compatibility.
@@ -29,7 +30,7 @@ Verification scripts that need a real `career-ops` checkout fail fast when `RECH
 
 ## Demo workspace
 
-Public readers do not need access to a private `career-ops` repository to open the app. This repository includes `fixtures/demo-career-ops/`, a minimal synthetic workspace with a profile, CV, job pipeline, tracker, reports, portal settings, and a tiny demo scan script.
+Public readers do not need access to a `career-ops` checkout to inspect the workspace layout. This repository includes `fixtures/demo-career-ops/`, a minimal synthetic workspace with a fictional profile (`Alex Demo`), CV, job pipeline, tracker, reports, and portal settings.
 
 Run the app against the demo data:
 
@@ -44,7 +45,7 @@ Or pass the fixture explicitly:
 RECHERCHE_CAREER_OPS_SOURCE=fixtures/demo-career-ops npm start
 ```
 
-The fixture is only for demonstration and reproducibility. It is not the full companion automation project and contains no private candidate data.
+The fixture is only for demonstration and snapshot inspection. It is not the full companion automation project, contains no private candidate data, and automated script execution (such as `scan.mjs`) is intentionally blocked by `src/career-ops-adapter.ts` unless pointed at an unmodified Git checkout of `santifer/career-ops`.
 
 ## Development
 
